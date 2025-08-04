@@ -281,7 +281,6 @@ class TestCommentApi(BaseTestComment):
     def test_comments_are_account_isolated_via_api(self) -> None:
         account1, token1 = self.create_account_and_get_token("user1@example.com", "password1")
         account2, token2 = self.create_account_and_get_token("user2@example.com", "password2")
-
         task1 = self.create_test_task(account_id=account1.id)
         response = self.make_authenticated_comment_request(
             "POST", account1.id, token1, task_id=task1.id, data={"content": "Private comment"}
